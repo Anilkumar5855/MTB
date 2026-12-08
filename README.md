@@ -225,7 +225,7 @@ button.book:hover {
         </div>
 
         <div class="movie" onclick="selectMovie(this, 'Devara', 150)">
-            <img src="https://placehold.co/300x400/244b46/ffffff?text=Devara" alt="Animal">
+            <img src="https://placehold.co/300x400/244b46/ffffff?text=Devara" alt="Devera">
             <h3>Devara</h3>
             <p>₹150 per seat</p>
         </div>
