@@ -1,352 +1,504 @@
 
-<html>
+
+<html lang="en">
 <head>
-    <title>Movie Seat Selection</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP Movie Seat Booking</title>
 
     <style>
-        body {
-            margin: 0;
-            padding: 20px;
-            font-family: Arial;
-            background: #101827;
-            color: white;
-            text-align: center;
+        * {
+            box-sizing: border-box;
         }
 
-        h1 {
-            color: #ff4545;
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+        }
+
+        header {
+            background: linear-gradient(90deg, #171717, #493500);
+            padding: 22px;
+            text-align: center;
+            color: gold;
+            font-size: 27px;
+            font-weight: bold;
         }
 
         .container {
-            max-width: 600px;
-            margin: auto;
-            background: #1e293b;
+            max-width: 850px;
+            margin: 25px auto;
             padding: 20px;
-            border-radius: 15px;
+            background: #202020;
+            border-radius: 12px;
         }
 
-        select {
+        h2, h3 {
+            color: gold;
+            text-align: center;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+        }
+
+        input, select {
+            width: 100%;
             padding: 12px;
-            width: 90%;
-            margin: 10px;
+            margin: 7px 0;
+            border: 1px solid #555;
             border-radius: 6px;
-            font-size: 16px;
+            background: #333;
+            color: white;
         }
 
         .screen {
-            background: white;
+            background: linear-gradient(white, #999);
             color: black;
-            padding: 10px;
-            margin: 30px auto;
+            text-align: center;
+            padding: 12px;
+            margin: 35px auto;
             width: 80%;
             border-radius: 50% 50% 5px 5px;
-            box-shadow: 0 5px 20px white;
+            box-shadow: 0 0 18px #aaa;
         }
 
-        .seats {
+        .seat-layout {
             display: grid;
             grid-template-columns: repeat(8, 1fr);
             gap: 10px;
-            margin: 25px auto;
-            max-width: 400px;
+            max-width: 600px;
+            margin: auto;
         }
 
         .seat {
-            background: #22c55e;
+            padding: 12px 3px;
             border: none;
+            border-radius: 7px;
             color: white;
-            padding: 12px 0;
-            border-radius: 6px;
             cursor: pointer;
+            font-size: 13px;
+        }
+
+        .vip {
+            background: #d4a017;
+            color: black;
+        }
+
+        .gold {
+            background: #168c69;
+        }
+
+        .silver {
+            background: #4778b9;
         }
 
         .seat.selected {
-            background: #3b82f6;
+            background: #fff !important;
+            color: black !important;
+            outline: 2px solid gold;
         }
 
         .seat.booked {
-            background: #64748b;
+            background: #e53935 !important;
             cursor: not-allowed;
-        }
-
-        .seat:hover:not(.booked) {
-            transform: scale(1.1);
+            color: white !important;
         }
 
         .legend {
             display: flex;
             justify-content: center;
-            gap: 15px;
             flex-wrap: wrap;
-            margin: 20px;
+            gap: 18px;
+            margin: 22px 0;
+            font-size: 13px;
         }
 
         .legend span {
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
-        .color {
-            width: 15px;
-            height: 15px;
-            display: inline-block;
+        .color-box {
+            width: 14px;
+            height: 14px;
             border-radius: 3px;
+            display: inline-block;
         }
 
-        .available { background: #22c55e; }
-        .chosen { background: #3b82f6; }
-        .occupied { background: #64748b; }
-
-        .details {
-            background: #334155;
-            padding: 15px;
+        .summary {
+            background: #303030;
+            padding: 18px;
             border-radius: 10px;
-            margin-top: 20px;
+            margin-top: 25px;
         }
 
-        button.action {
-            background: #ef4444;
-            color: white;
-            border: none;
-            padding: 13px 20px;
-            margin: 10px;
-            border-radius: 6px;
-            cursor: pointer;
+        .summary p {
             font-size: 16px;
         }
 
-        #confirmation {
-            display: none;
-            background: #166534;
+        .book-btn {
+            width: 100%;
             padding: 15px;
-            margin-top: 20px;
-            border-radius: 10px;
+            background: gold;
+            color: black;
+            border: none;
+            border-radius: 7px;
+            font-size: 18px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 15px;
         }
 
+        .book-btn:hover {
+            background: orange;
+        }
+
+        #result {
+            background: #153c2a;
+            padding: 18px;
+            margin-top: 20px;
+            border-radius: 8px;
+            display: none;
+            overflow-wrap: anywhere;
+        }
+
+        @media(max-width: 500px) {
+            .container {
+                width: 95%;
+                padding: 12px;
+            }
+
+            .seat-layout {
+                gap: 5px;
+            }
+
+            .seat {
+                padding: 10px 1px;
+                font-size: 11px;
+            }
+
+            .details {
+                grid-template-columns: 1fr;
+            }
+        }
     </style>
 </head>
 
 <body>
 
-<h1>🎬 Movie Seat Booking</h1>
+<header>
+    👑 VIP MOVIE TICKET BOOKING
+</header>
 
 <div class="container">
 
-    <h2>Select Your Movie</h2>
+    <h2>Book Your Premium Seats</h2>
 
-    <select id="movie" onchange="updatePrice()">
-        <option value="180">Avengers - ₹180</option>
-        <option value="150">Spider-Man - ₹150</option>
-        <option value="200">The Batman - ₹200</option>
-        <option value="120">Pushpa 2 - ₹120</option>
+    <!-- Customer Details -->
+    <h3>Customer Details</h3>
+
+    <div class="details">
+        <input type="text" id="customer"
+               placeholder="Enter Your Name">
+
+        <input type="tel" id="mobile"
+               placeholder="Enter Mobile Number"
+               maxlength="10">
+    </div>
+
+    <!-- Movie Selection -->
+    <h3>Select Movie</h3>
+
+    <select id="movie">
+        <option>Pushpa 2</option>
+        <option>RRR</option>
+        <option>Devara</option>
+        <option>Salaar</option>
+        <option>Baahubali</option>
     </select>
 
-    <h2>Select Show Time</h2>
+    <!-- Theatre -->
+    <h3>Select Theatre</h3>
 
-    <select id="time">
-        <option>10:00 AM</option>
-        <option>1:30 PM</option>
-        <option>4:30 PM</option>
-        <option>7:30 PM</option>
+    <select id="theatre">
+        <option>PVR Cinemas</option>
+        <option>INOX Cinemas</option>
+        <option>Asian Cinemas</option>
     </select>
+
+    <!-- Date and Time -->
+    <div class="details">
+        <div>
+            <label>Select Date</label>
+            <input type="date" id="date">
+        </div>
+
+        <div>
+            <label>Select Show Time</label>
+            <select id="time">
+                <option>10:00 AM</option>
+                <option>1:00 PM</option>
+                <option>4:00 PM</option>
+                <option>7:00 PM</option>
+            </select>
+        </div>
+    </div>
+
+    <!-- Seat Selection -->
+    <h3>Select Your Seats</h3>
 
     <div class="screen">
-        SCREEN THIS WAY
+        SCREEN THIS SIDE
     </div>
 
     <div class="legend">
-        <span><i class="color available"></i> Available</span>
-        <span><i class="color chosen"></i> Selected</span>
-        <span><i class="color occupied"></i> Booked</span>
+        <span><i class="color-box vip"></i> VIP ₹500</span>
+        <span><i class="color-box gold"></i> Gold ₹300</span>
+        <span><i class="color-box silver"></i> Silver ₹200</span>
+        <span><i class="color-box booked"></i> Booked</span>
+        <span><i class="color-box selected"></i> Selected</span>
     </div>
 
-    <h2>Select Your Seats</h2>
+    <div class="seat-layout" id="seatLayout"></div>
 
-    <div class="seats" id="seats"></div>
+    <!-- Booking Summary -->
+    <div class="summary">
 
-    <div class="details">
+        <h3>Booking Summary</h3>
 
-        <h2>Booking Details</h2>
+        <p id="vipCount">VIP Seats: 0</p>
+        <p id="goldCount">Gold Seats: 0</p>
+        <p id="silverCount">Silver Seats: 0</p>
 
-        <p>Movie: <span id="movieName">Avengers</span></p>
+        <p id="selected">Selected Seats: None</p>
 
-        <p>Selected Seats:
-            <span id="seatNumbers">None</span>
-        </p>
+        <h2 id="total">Total Amount: ₹0</h2>
 
-        <p>Total Seats:
-            <span id="count">0</span>
-        </p>
-
-        <p>Price Per Seat:
-            ₹<span id="price">180</span>
-        </p>
-
-        <h2>Total Amount: ₹<span id="total">0</span></h2>
+        <button class="book-btn" onclick="bookTickets()">
+            CONFIRM BOOKING
+        </button>
 
     </div>
 
-    <button class="action" onclick="bookSeats()">
-        Confirm Booking
-    </button>
-
-    <button class="action" onclick="resetSeats()">
-        Reset Seats
-    </button>
-
-    <div id="confirmation">
+    <!-- Booking Result -->
+    <div id="result">
         <h2>🎉 Booking Successful!</h2>
-        <p id="ticket"></p>
+        <p id="ticketDetails"></p>
     </div>
 
 </div>
 
 <script>
 
-    let selectedSeats = [];
-
-    let bookedSeats = [5, 10, 15, 20, 25];
-
-    let price = 180;
-
-    let movieNames = {
-        "180": "Avengers",
-        "150": "Spider-Man",
-        "200": "The Batman",
-        "120": "Pushpa 2"
+    // Seat prices
+    const prices = {
+        VIP: 500,
+        Gold: 300,
+        Silver: 200
     };
 
-    const seatsContainer =
-        document.getElementById("seats");
+    // Store selected seats
+    let selectedSeats = [];
 
-    // Create 40 seats
+    // Create seat layout
+    const layout = document.getElementById("seatLayout");
 
-    for(let i = 1; i <= 40; i++) {
+    for (let i = 1; i <= 40; i++) {
 
         let seat = document.createElement("button");
 
-        seat.innerText = i;
-        seat.className = "seat";
+        seat.classList.add("seat");
 
-        if(bookedSeats.includes(i)) {
+        let category;
+
+        if (i <= 8) {
+            category = "VIP";
+            seat.classList.add("vip");
+        }
+        else if (i <= 24) {
+            category = "Gold";
+            seat.classList.add("gold");
+        }
+        else {
+            category = "Silver";
+            seat.classList.add("silver");
+        }
+
+        seat.innerText = i;
+        seat.dataset.category = category;
+
+        // Example booked seats
+        if ([3, 10, 18, 29, 35].includes(i)) {
             seat.classList.add("booked");
         }
 
         seat.onclick = function() {
 
-            if(bookedSeats.includes(i)) {
-                alert("This seat is already booked!");
+            if (seat.classList.contains("booked")) {
                 return;
             }
 
-            if(selectedSeats.includes(i)) {
-
-                selectedSeats =
-                    selectedSeats.filter(s => s !== i);
+            if (seat.classList.contains("selected")) {
 
                 seat.classList.remove("selected");
 
+                selectedSeats = selectedSeats.filter(
+                    item => item.number !== i
+                );
+
             } else {
 
-                selectedSeats.push(i);
-
                 seat.classList.add("selected");
+
+                selectedSeats.push({
+                    number: i,
+                    category: category
+                });
+
             }
 
-            updateDetails();
+            updateSummary();
         };
 
-        seatsContainer.appendChild(seat);
+        layout.appendChild(seat);
     }
 
-    // Update movie price
+    // Calculate ticket amount
+    function updateSummary() {
 
-    function updatePrice() {
+        let vip = 0;
+        let gold = 0;
+        let silver = 0;
+        let total = 0;
 
-        let movie =
-            document.getElementById("movie");
+        selectedSeats.forEach(seat => {
 
-        price = Number(movie.value);
+            if (seat.category === "VIP") {
+                vip++;
+            }
 
-        document.getElementById("price").innerText =
-            price;
+            else if (seat.category === "Gold") {
+                gold++;
+            }
 
-        document.getElementById("movieName").innerText =
-            movieNames[movie.value];
+            else {
+                silver++;
+            }
 
-        updateDetails();
-    }
+            total += prices[seat.category];
 
-    // Update booking details
+        });
 
-    function updateDetails() {
+        document.getElementById("vipCount").innerText =
+            "VIP Seats: " + vip;
 
-        document.getElementById("seatNumbers").innerText =
-            selectedSeats.length ?
-            selectedSeats.join(", ") : "None";
+        document.getElementById("goldCount").innerText =
+            "Gold Seats: " + gold;
 
-        document.getElementById("count").innerText =
-            selectedSeats.length;
+        document.getElementById("silverCount").innerText =
+            "Silver Seats: " + silver;
+
+        document.getElementById("selected").innerText =
+            "Selected Seats: " +
+            (selectedSeats.length
+                ? selectedSeats.map(s => s.number).join(", ")
+                : "None");
 
         document.getElementById("total").innerText =
-            selectedSeats.length * price;
+            "Total Amount: ₹" + total;
     }
 
     // Confirm booking
+    function bookTickets() {
 
-    function bookSeats() {
+        let name = document.getElementById("customer").value.trim();
 
-        if(selectedSeats.length === 0) {
+        let mobile = document.getElementById("mobile").value.trim();
+
+        let movie = document.getElementById("movie").value;
+
+        let theatre = document.getElementById("theatre").value;
+
+        let date = document.getElementById("date").value;
+
+        let time = document.getElementById("time").value;
+
+        if (name === "" || mobile === "" || date === "") {
+            alert("Please enter all customer details and date!");
+            return;
+        }
+
+        if (!/^[0-9]{10}$/.test(mobile)) {
+            alert("Enter a valid 10-digit mobile number!");
+            return;
+        }
+
+        if (selectedSeats.length === 0) {
             alert("Please select your seats!");
             return;
         }
 
-        let seatsBooked = [...selectedSeats];
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
 
-        document.querySelectorAll(".seat.selected")
-            .forEach(seat => {
+        const selectedDate = new Date(date + "T00:00:00");
 
-                seat.classList.remove("selected");
-                seat.classList.add("booked");
+        if (selectedDate < today) {
+            alert("Please select today or a future date!");
+            return;
+        }
 
-            });
+        let total = 0;
 
-        bookedSeats.push(...selectedSeats);
-
-        let total = selectedSeats.length * price;
-
-        document.getElementById("ticket").innerHTML =
-            "Movie: " + movieNames[
-                document.getElementById("movie").value
-            ] + "<br>" +
-            "Seats: " + seatsBooked.join(", ") + "<br>" +
-            "Show Time: " +
-            document.getElementById("time").value + "<br>" +
-            "Total Amount: ₹" + total;
-
-        document.getElementById("confirmation").style.display =
-            "block";
-
-        selectedSeats = [];
-
-        updateDetails();
-    }
-
-    // Reset selection
-
-    function resetSeats() {
-
-        selectedSeats = [];
-
-        document.querySelectorAll(".seat").forEach(seat => {
-            seat.classList.remove("selected");
+        selectedSeats.forEach(seat => {
+            total += prices[seat.category];
         });
 
-        document.getElementById("confirmation").style.display =
-            "none";
+        // Display ticket details safely
+        const result = document.getElementById("result");
+        const details = document.getElementById("ticketDetails");
 
-        updateDetails();
+        details.innerHTML = "";
+
+        const lines = [
+            "Customer: " + name,
+            "Mobile: " + mobile,
+            "Movie: " + movie,
+            "Theatre: " + theatre,
+            "Date: " + date,
+            "Show Time: " + time,
+            "Seats: " + selectedSeats.map(s =>
+                s.number + " (" + s.category + ")"
+            ).join(", "),
+            "Total Amount: ₹" + total
+        ];
+
+        lines.forEach(line => {
+            const p = document.createElement("p");
+            p.textContent = line;
+            details.appendChild(p);
+        });
+
+        result.style.display = "block";
+
+        // Mark selected seats as booked
+        document.querySelectorAll(".seat.selected").forEach(seat => {
+            seat.classList.remove("selected");
+            seat.classList.add("booked");
+        });
+
+        // Clear selected seats
+        selectedSeats = [];
+
+        updateSummary();
+
+        result.scrollIntoView({ behavior: "smooth" });
     }
 
 </script>
