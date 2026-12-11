@@ -216,7 +216,7 @@
     <h3>Select Movie</h3>
 
     <select id="movie">
-        <option>Pushpa 2</option>
+        <option>Hanuman</option>
         <option>RRR</option>
         <option>Devara</option>
         <option>Salaar</option>
