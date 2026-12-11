@@ -22,7 +22,7 @@
             background: linear-gradient(90deg, #171717, #493500);
             padding: 22px;
             text-align: center;
-            color: gold;
+            color: red;
             font-size: 27px;
             font-weight: bold;
         }
